@@ -1,0 +1,22 @@
+# Combine este serviço ao Compose da aplicação e substitua os exemplos.
+# Senhas devem vir do ambiente/secret, nunca versionadas.
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:?configure MYSQL_DATABASE}
+      MYSQL_USER: ${MYSQL_USER:?configure MYSQL_USER}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:?configure MYSQL_PASSWORD}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:?configure MYSQL_ROOT_PASSWORD}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h 127.0.0.1 -u\"$${MYSQL_USER}\" -p\"$${MYSQL_PASSWORD}\" --silent"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+      start_period: 30s
+    restart: unless-stopped
+
+volumes:
+  mysql_data:
