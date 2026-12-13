@@ -8,6 +8,7 @@ Modelo reutilizável para adaptar aplicações locais feitas em HTML, CSS e Java
 2. Use a skill [`preparar-app-producao`](.agents/skills/preparar-app-producao/SKILL.md) no Codex. Ela inspeciona o projeto antes de propor mudanças e escolhe a implantação adequada.
 3. Leia [`docs/GUIA-PREPARACAO-PRODUCAO.md`](docs/GUIA-PREPARACAO-PRODUCAO.md) para as decisões de arquitetura e [`docs/DEPLOY-VPS.md`](docs/DEPLOY-VPS.md) para publicar em uma VPS.
 4. Para um site estático simples, copie `templates/static/` para a raiz do projeto e ajuste `SITE_ROOT` no Dockerfile se necessário.
+5. Para o fluxo de VPS usado no Navalha, consulte [`docs/GUIA-DEPLOY-VPS-CADDY-DNF.md`](docs/GUIA-DEPLOY-VPS-CADDY-DNF.md).
 
 ## O que vem neste repositório
 
@@ -35,6 +36,10 @@ Escolha um único exemplo de `templates/compose/` e combine com o serviço da ap
 ## Segredos
 
 Copie `.env.example` para `.env` apenas para desenvolvimento local. O arquivo `.env` não deve ser versionado. Em produção, use o mecanismo de segredos/variáveis do servidor e restrinja permissões. Os exemplos não contêm senhas reais.
+
+## Exemplo implantado: Navalha
+
+O Navalha usa `navalha.rsqstudio.cloud`, com proxy HTTPS para a aplicação em `127.0.0.1:8081` (a 8080 já é usada pelo Chess Lion nesta VPS) e MySQL 8.4 em volume Docker próprio, sem porta pública. Consulte [`docs/DEPLOY-VPS.md`](docs/DEPLOY-VPS.md#exemplo-concreto-navalha) para essa configuração específica; ela não altera o uso genérico dos templates.
 
 ## Validação
 
